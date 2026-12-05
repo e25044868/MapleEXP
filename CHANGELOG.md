@@ -1,5 +1,13 @@
 # MapleEXP Changelog
 
+## v2.27.1 — Community & Admin Update (2026-12-05)
+- New posts publish immediately after explicit public consent; existing hidden posts stay hidden.
+- Nested developer replies, category filters, collapsed compose form, admin mode with reply/status/hide/restore/delete; protected backend and confirmation for permanent deletion.
+- Admin dashboard also supports deletion. Existing Access secrets and D1 schema retained.
+- Hide numeric spinner to fit three-digit levels; calculator and OCR logic unchanged.
+- Local SQLite regression and signed JWT tests pass; production Access, browser and OCR acceptance still required.
+
+
 ## v2.27 — Navigation & Accounts Beta
 
 - 桌面中央導覽、手機響應式版面、獨立留言與個人紀錄頁；右上登入／註冊。
