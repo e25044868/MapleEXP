@@ -1,0 +1,6 @@
+/assets/v224/*
+  Cache-Control: public, max-age=86400
+/index.html
+  Cache-Control: no-cache
+/
+  Cache-Control: no-cache

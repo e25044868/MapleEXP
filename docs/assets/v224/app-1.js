@@ -1,0 +1,1 @@
+document.querySelectorAll("[data-dialog]").forEach(b=>b.onclick=()=>document.getElementById(b.dataset.dialog).showModal());document.querySelectorAll("[data-close-dialog]").forEach(b=>b.onclick=()=>document.getElementById(b.dataset.closeDialog).close());
