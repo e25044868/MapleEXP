@@ -1,5 +1,14 @@
 # MapleEXP Changelog
 
+## v2.27.3 — Admin Experience Update
+
+- 公開留言板不顯示管理員入口；已在 /admin/ 通過伺服器身分驗證的瀏覽器，才會在「其他」看到管理開關。
+- 本機僅記住裝置提示與顯示偏好，不保存 Access token；管理操作仍由既有 Worker 驗證 JWT。
+- 切換或驗證失敗時清除管理員列表，重新載入公開留言。已標記的瀏覽器於焦點恢復及前景每 60 秒確認權限。
+- 不修改資料庫、Secrets、計算公式或帳號 API。
+- 本機 SQLite API 回歸及隔離 Chromium 模擬驗證通過；正式 Access cookie、CSP 及實際部署仍待驗收。
+
+
 ## v2.27.2 — Calculator layout cleanup
 
 - Hide the redundant EXP summary; retain internal DOM nodes required by the existing engine.
