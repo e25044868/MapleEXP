@@ -10,3 +10,5 @@
   Cache-Control: no-store
 /assets/v226/*
   Cache-Control: public, max-age=86400
+/assets/v227/*
+  Cache-Control: public, max-age=86400
