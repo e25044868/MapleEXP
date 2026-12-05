@@ -1,5 +1,14 @@
 # MapleEXP Changelog
 
+## v2.27.2 — Calculator layout cleanup
+
+- Hide the redundant EXP summary; retain internal DOM nodes required by the existing engine.
+- Move formula documentation into the More menu.
+- Move Export to the lower left and save actions to the lower right of the party panel, with mobile wrapping.
+- Preserve calculator, account, feedback, OCR, and Worker configuration.
+- Browser regression: baseline, menu/dialog, local saves, record restore, feedback navigation and mobile layout passed in isolated environment. Live deployment and OCR not tested.
+
+
 ## v2.27.1 — Community & Admin Update (2026-12-05)
 - New posts publish immediately after explicit public consent; existing hidden posts stay hidden.
 - Nested developer replies, category filters, collapsed compose form, admin mode with reply/status/hide/restore/delete; protected backend and confirmation for permanent deletion.

@@ -1,0 +1,6 @@
+/* Layout only: keep hidden metric nodes for the existing calculation engine. */
+.team-panel{display:flex;flex-direction:column}
+.team-tools272{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:16px}
+.team-tools272 #toolsOpen{margin-right:auto}
+.team-tools272 button{white-space:nowrap;min-height:38px;padding:8px 13px;font-weight:600}
+@media(max-width:650px){.team-tools272{justify-content:flex-start}.team-tools272 #toolsOpen{margin-right:0}.team-tools272 button{flex:1 1 auto}}
