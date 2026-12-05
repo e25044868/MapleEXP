@@ -4,3 +4,7 @@
   Cache-Control: no-cache
 /
   Cache-Control: no-cache
+/assets/v225/*
+  Cache-Control: public, max-age=86400
+/admin/*
+  Cache-Control: no-store

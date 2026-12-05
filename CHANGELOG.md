@@ -1,4 +1,11 @@
-﻿# 版本紀錄
+﻿# ?蝝?n
+## v2.25 — 2026-12-05
+- 選擇性匿名統計、D1 事件紀錄與本人 OCR 角色 HMAC 識別。
+- 免帳密留言板、待審核、回覆及狀態管理、附帶無角色名稱試算設定。
+- Cloudflare Access JWT 管理後台、近 30 天事件統計、CSV 匯出。
+- 來源與隱私文件、保留期限、頻率限制、workers.dev 啟用設定。
+- 本機 SQLite 模擬 API 及 Chromium 核心回歸通過；正式 D1、Access、cron、OCR 實測待驗證。
+
 
 ## v2.24 — 2026-12-05
 - 新增 Cloudflare Workers Static Assets 部署設定，保留 GitHub Pages 相容路徑。
@@ -28,4 +35,5 @@
 - OCR 引擎研究與離線化。
 
 較早版本日期與細項待逐版核對，不捏造日期。
+
 
