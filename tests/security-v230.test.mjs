@@ -5,6 +5,6 @@ const env={DB:{prepare(){throw Error('unexpected DB query')}},LOG_HMAC_SECRET:'t
 const post=(body,contentType='application/json')=>worker.fetch(new Request(origin+'/api/feedback',{method:'POST',headers:{Origin:origin,'Content-Type':contentType},body}),env);
 for(const [data,type] of [['{','application/json'],['[]','application/json'],['null','application/json'],['{}','application/json-invalid'],['x'.repeat(8193),'application/json']])assert.equal((await post(data,type)).status,400);
 assert.equal((await post('{}','Application/JSON; charset=utf-8')).status,400);
-const status=await worker.fetch(new Request(origin+'/api/status'),env);assert.equal((await status.json()).version,'2.30');assert.equal(status.headers.get('cache-control'),'no-store');
+const status=await worker.fetch(new Request(origin+'/api/status'),env);assert.equal((await status.json()).version,'2.30.1');assert.equal(status.headers.get('cache-control'),'no-store');
 for(const path of ['/admin','/admin/','/api/admin/identity','/api/admin/governance'])assert.equal((await worker.fetch(new Request(origin+path),env)).status,403);
 console.log('PASS malformed/oversized body rejection, version, no-store, missing admin configuration');

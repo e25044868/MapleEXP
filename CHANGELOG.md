@@ -1,5 +1,12 @@
 # MapleEXP Changelog
 
+## v2.30.1 — Admin Authentication Hotfix
+- Separate fail-closed Access JWT validation; bounded JWKS fetch and fixed diagnostic codes.
+- Protected HTML rejection page with logout/retry links; protected APIs still return HTTP 403.
+- Correlation references and redacted diagnostic warnings; no database writes or new secrets.
+- Eight local Node.js regression scripts passed; production authentication and remaining v3.0 release gates pending.
+
+
 ## v2.30 — Security and documentation release candidate
 - 統一頁面及 API 版本，嚴格請求格式，Access JWKS/Turnstile 請求安全加強，帳號表單非同步模式修正。
 - 更新工程文件、隱私政策、來源清冊、測試與發布門檻。
