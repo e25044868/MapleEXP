@@ -1,5 +1,13 @@
 # MapleEXP Changelog
 
+## v2.28 · 2026-12-06
+- 管理後台新增唯讀營運總覽：現存帳號、雲端隊伍／試算、留言、待處理、有效 Session 及舊版 LOG。
+- 近 14 日新增帳號及留言（台灣時間；已刪除的資料不計入）。
+- D1 查詢 metadata 提供容量；未回傳時顯示未知。Cloudflare 流量、帳戶額度需至官方 Dashboard 查看，未串接 Analytics API。
+- 不新增追蹤、資料表或 Migration；保留既有管理員、玩家帳號、留言、經驗計算及 OCR。
+- 本機 SQLite API 回歸測試；正式 Cloudflare Access 與 D1 metadata 仍待部署驗收。
+
+
 ## v2.27.3 — Admin Experience Update
 
 - 公開留言板不顯示管理員入口；已在 /admin/ 通過伺服器身分驗證的瀏覽器，才會在「其他」看到管理開關。

@@ -1,3 +1,4 @@
+import {dashboard} from './dashboard.mjs';
 import {accounts} from './accounts.mjs';
 const categories=['公式問題','怪物資料','OCR 問題','程式錯誤','功能建議','其他'];
 const statuses=['待確認','處理中','已規劃','已修正','不採用'];
@@ -17,8 +18,9 @@ async function admin(req,env){try{if(!env.ACCESS_TEAM_DOMAIN||!env.ACCESS_AUD||!
 function snapshot(d){if(!d||typeof d!=='object')return {};return {monster:typeof d.monster==='string'&&/^[\w-]{1,40}$/.test(d.monster)?d.monster:null,levels:Array.isArray(d.levels)?d.levels.filter(v=>integer(v,1,300)).slice(0,6):[],coupons:Array.isArray(d.coupons)?d.coupons.filter(v=>[0,.5,1].includes(v)).slice(0,6):[],weighted:d.weighted===true,hs:integer(d.hs,0,1000)?d.hs:null,pass:integer(d.pass,0,1000)?d.pass:null}}
 export default {async fetch(req,env){try{const u=new URL(req.url),p=u.pathname,method=req.method;const isAdmin=p==='/admin'||p.startsWith('/admin/')||p.startsWith('/api/admin/');if(isAdmin&&!await admin(req,env))return err('管理者驗證未完成',403);if(p==='/admin'||p.startsWith('/admin/'))return env.ASSETS.fetch(req);if(!p.startsWith('/api/'))return env.ASSETS.fetch(req);if(!env.DB)return err('服務尚未設定',503);if(method==='POST'&&req.headers.get('Origin')!==u.origin)return err('來源不符',403);
 if(p.startsWith('/api/account/'))return await accounts(req,env,body);
-if(p==='/api/status'&&method==='GET')return json({ready:!!env.LOG_HMAC_SECRET,version:'2.27.1'});
+if(p==='/api/status'&&method==='GET')return json({ready:!!env.LOG_HMAC_SECRET,version:'2.28'});
 if(p==='/api/feedback'&&method==='GET'){const r=await env.DB.prepare('SELECT id,ts,category,nickname,title,body,snapshot,status,reply FROM feedback WHERE published=1 ORDER BY ts DESC LIMIT 50').all();return json({posts:r.results})}
+if(p==='/api/admin/dashboard'&&method==='GET')return json(await dashboard(env.DB,now()));
 if(p==='/api/admin/identity'&&method==='GET')return json({admin:true,name:'CodeEng541'});
 if(p==='/api/admin/feedback'&&method==='GET')return json({posts:(await env.DB.prepare('SELECT * FROM feedback ORDER BY ts DESC LIMIT 100').all()).results});
 if(p==='/api/admin/delete'&&method==='POST'){const d=await body(req);if(typeof d.id!=='string'||!uuid.test(d.id))return err('欄位不符',400);const r=await env.DB.prepare('DELETE FROM feedback WHERE id=?').bind(d.id).run();return (r.meta?.changes??r.changes)===0?err('留言不存在',404):json({ok:true})}
