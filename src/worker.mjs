@@ -22,7 +22,7 @@ function snapshot(d){if(!d||typeof d!=='object')return {};return {monster:typeof
 export default {async fetch(req,env){try{const u=new URL(req.url),p=u.pathname,method=req.method;const isAdmin=p==='/admin'||p.startsWith('/admin/')||(p==='/api/admin'||p.startsWith('/api/admin/'));if(isAdmin){const auth=await verifyAdmin(req,env);if(!auth.ok)return adminDenied(p,auth);}if(p==='/admin'||p.startsWith('/admin/')){const r=await env.ASSETS.fetch(req);const headers=new Headers(r.headers);headers.set('Cache-Control','no-store, private');headers.set('X-Frame-Options','DENY');headers.set('X-Content-Type-Options','nosniff');return new Response(r.body,{status:r.status,statusText:r.statusText,headers})}if(!p.startsWith('/api/'))return env.ASSETS.fetch(req);if(!env.DB)return err('服務尚未設定',503);if(method==='POST'&&req.headers.get('Origin')!==u.origin)return err('來源不符',403);
 if(p==='/api/turnstile'&&method==='GET')return json(turnstileConfig(env));
 if(p.startsWith('/api/account/'))return await accounts(req,env,body);
-if(p==='/api/status'&&method==='GET')return json({ready:!!env.LOG_HMAC_SECRET,version:'2.33'});
+if(p==='/api/status'&&method==='GET')return json({ready:!!env.LOG_HMAC_SECRET,version:'2.34'});
 if(p==='/api/feedback'&&method==='GET')return json(await listFeedback(env.DB,u.searchParams,false));
 if(p==='/api/admin/governance'&&method==='GET')return json(await preview(env.DB,now()));
 if(p==='/api/admin/governance'&&method==='POST'){const result=await cleanup(env.DB,now(),await body(req));return result?json(result):err('清理條件不符',400)}

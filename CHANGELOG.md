@@ -1,5 +1,13 @@
 # MapleEXP Changelog
 
+## v2.34 — Query performance
+
+- Add three additive indexes via 0003_performance.sql for deterministic feedback and account list ordering.
+- Remove redundant empty-search predicate on account listing.
+- Preserve existing application behavior, security and OCR.
+- Add reproducible SQLite performance test and document limitations.
+
+
 ## v2.32 — Stability & Security Hardening
 
 - Atomic account recovery and session rotation; conditional session creation and deletion.
