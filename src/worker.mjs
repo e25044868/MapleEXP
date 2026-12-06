@@ -1,3 +1,4 @@
+import {listFeedback,listAccounts,batchFeedback} from './console.mjs';
 import {verifyAdmin,adminDenied} from './admin-auth.mjs';
 import {preview,cleanup} from './governance.mjs';
 import {turnstileConfig,verifyTurnstile} from './turnstile.mjs';
@@ -21,14 +22,16 @@ function snapshot(d){if(!d||typeof d!=='object')return {};return {monster:typeof
 export default {async fetch(req,env){try{const u=new URL(req.url),p=u.pathname,method=req.method;const isAdmin=p==='/admin'||p.startsWith('/admin/')||p.startsWith('/api/admin/');if(isAdmin){const auth=await verifyAdmin(req,env);if(!auth.ok)return adminDenied(p,auth);}if(p==='/admin'||p.startsWith('/admin/'))return env.ASSETS.fetch(req);if(!p.startsWith('/api/'))return env.ASSETS.fetch(req);if(!env.DB)return err('服務尚未設定',503);if(method==='POST'&&req.headers.get('Origin')!==u.origin)return err('來源不符',403);
 if(p==='/api/turnstile'&&method==='GET')return json(turnstileConfig(env));
 if(p.startsWith('/api/account/'))return await accounts(req,env,body);
-if(p==='/api/status'&&method==='GET')return json({ready:!!env.LOG_HMAC_SECRET,version:'2.30.1'});
-if(p==='/api/feedback'&&method==='GET'){const r=await env.DB.prepare('SELECT id,ts,category,nickname,title,body,snapshot,status,reply FROM feedback WHERE published=1 ORDER BY ts DESC LIMIT 50').all();return json({posts:r.results})}
+if(p==='/api/status'&&method==='GET')return json({ready:!!env.LOG_HMAC_SECRET,version:'2.31'});
+if(p==='/api/feedback'&&method==='GET')return json(await listFeedback(env.DB,u.searchParams,false));
 if(p==='/api/admin/governance'&&method==='GET')return json(await preview(env.DB,now()));
 if(p==='/api/admin/governance'&&method==='POST'){const result=await cleanup(env.DB,now(),await body(req));return result?json(result):err('清理條件不符',400)}
 if(p==='/api/admin/analytics'&&method==='GET')return json(await analytics(env));
 if(p==='/api/admin/dashboard'&&method==='GET')return json(await dashboard(env.DB,now()));
 if(p==='/api/admin/identity'&&method==='GET')return json({admin:true,name:'CodeEng541'});
-if(p==='/api/admin/feedback'&&method==='GET')return json({posts:(await env.DB.prepare('SELECT * FROM feedback ORDER BY ts DESC LIMIT 100').all()).results});
+if(p==='/api/admin/feedback'&&method==='GET')return json(await listFeedback(env.DB,u.searchParams,true));
+if(p==='/api/admin/accounts'&&method==='GET')return json(await listAccounts(env.DB,u.searchParams));
+if(p==='/api/admin/feedback-batch'&&method==='POST'){const r=await batchFeedback(env.DB,await body(req));return r?json(r):err('欄位不符',400)}
 if(p==='/api/admin/delete'&&method==='POST'){const d=await body(req);if(typeof d.id!=='string'||!uuid.test(d.id))return err('欄位不符',400);const r=await env.DB.prepare('DELETE FROM feedback WHERE id=?').bind(d.id).run();return (r.meta?.changes??r.changes)===0?err('留言不存在',404):json({ok:true})}
 if(p==='/api/admin/list'&&method==='GET'){const [f,e]=await Promise.all([env.DB.prepare('SELECT * FROM feedback ORDER BY ts DESC LIMIT 100').all(),env.DB.prepare('SELECT kind,COUNT(*) AS count FROM events WHERE ts>=? GROUP BY kind').bind(now()-30*86400).all()]);return json({posts:f.results,stats:e.results})}
 if(p==='/api/admin/events'&&method==='GET'){return json({events:(await env.DB.prepare('SELECT * FROM events ORDER BY id DESC LIMIT 500').all()).results})}

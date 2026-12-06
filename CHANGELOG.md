@@ -1,5 +1,12 @@
 # MapleEXP Changelog
 
+## v2.31 — Admin Console Redesign (RC)
+- Separate overview, feedback, accounts, resources, governance and settings views.
+- Server-side feedback pagination, search, filters, sorting and bounded batch operations.
+- Read-only minimal account listing. Preserve Access, Turnstile and runtime compatibility flag.
+- Nine local API suites passed; browser and production acceptance pending.
+
+
 ## v2.30.1 — Admin Authentication Hotfix
 - Separate fail-closed Access JWT validation; bounded JWKS fetch and fixed diagnostic codes.
 - Protected HTML rejection page with logout/retry links; protected APIs still return HTTP 403.
