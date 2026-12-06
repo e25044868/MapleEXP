@@ -1,0 +1,16 @@
+// Read-only Cloudflare Analytics. Never expose provider errors or credentials.
+const ENDPOINT='https://api.cloudflare.com/client/v4/graphql';
+const LIMITS={requests:100000,rowsRead:5000000,rowsWritten:100000};
+const WORKER=(scoped)=>`query Usage($accountTag: string!, $start: string!, $end: string!${scoped?', $script: string!':''}) { viewer { accounts(filter:{accountTag:$accountTag}) { workersInvocationsAdaptive(limit: 1, filter:{datetime_geq:$start, datetime_leq:$end${scoped?', scriptName:$script':''}}) { sum { requests errors } } } } }`;
+const D1=(scoped)=>`query Usage($accountTag: string!, $day: Date!${scoped?', $database: string!':''}) { viewer { accounts(filter:{accountTag:$accountTag}) { d1AnalyticsAdaptiveGroups(limit:1, filter:{date_geq:$day,date_leq:$day${scoped?', databaseId:$database':''}}) { sum { rowsRead rowsWritten } } } } }`;
+let cache=null,pending=null;
+async function query(token,q,variables,field,metrics){
+ try{const r=await fetch(ENDPOINT,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({query:q,variables}),signal:AbortSignal.timeout(8000),redirect:'error'});
+ if(!r.ok)throw Error('provider');const d=await r.json();if(d.errors?.length)throw Error('graphql');const a=d.data?.viewer?.accounts;if(!Array.isArray(a)||a.length!==1||!Array.isArray(a[0][field]))throw Error('shape');const rows=a[0][field];if(rows.length>1)throw Error('shape');if(!rows.length)return {status:'no_data',values:null};const sum=rows[0].sum;const values={};for(const m of metrics){if(typeof sum?.[m]!=='number'||!Number.isFinite(sum[m])||sum[m]<0)throw Error('metric');values[m]=sum[m]}return {status:'ok',values};}catch{return {status:'unavailable',values:null}}
+}
+export async function analytics(env,now=Date.now()){
+ const account=env.CF_ANALYTICS_ACCOUNT_ID,token=env.CF_ANALYTICS_TOKEN,db=env.CF_ANALYTICS_DATABASE_ID,script='mapleexp';const day=new Date(now).toISOString().slice(0,10);const base={day,asOf:new Date(now).toISOString(),limits:LIMITS,scope:'UTC day',visits:{status:'not_configured',values:null}};
+ if(!token||!/^[a-f0-9]{32}$/i.test(account||'')||!/^[a-f0-9-]{36}$/i.test(db||''))return {...base,status:'not_configured'};
+ const key=JSON.stringify([account,db,token,day]);if(cache?.key===key&&now-cache.time<120000)return cache.data;if(pending?.key===key)return pending.promise;
+ const promise=(async()=>{const w={accountTag:account,start:day+'T00:00:00.000Z',end:new Date(now).toISOString()},d={accountTag:account,day};const [projectWorkers,accountWorkers,projectD1,accountD1]=await Promise.all([query(token,WORKER(true),{...w,script},'workersInvocationsAdaptive',['requests','errors']),query(token,WORKER(false),w,'workersInvocationsAdaptive',['requests','errors']),query(token,D1(true),{...d,database:db},'d1AnalyticsAdaptiveGroups',['rowsRead','rowsWritten']),query(token,D1(false),d,'d1AnalyticsAdaptiveGroups',['rowsRead','rowsWritten'])]);const data={...base,status:[projectWorkers,accountWorkers,projectD1,accountD1].every(x=>x.status==='ok')?'ok':'partial',projectWorkers,accountWorkers,projectD1,accountD1};cache={key,time:now,data};return data})();pending={key,promise};try{return await promise}finally{if(pending?.promise===promise)pending=null}
+}

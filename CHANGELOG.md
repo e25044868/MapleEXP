@@ -1,5 +1,37 @@
 # MapleEXP Changelog
 
+## v2.30 — Security and documentation release candidate
+- 統一頁面及 API 版本，嚴格請求格式，Access JWKS/Turnstile 請求安全加強，帳號表單非同步模式修正。
+- 更新工程文件、隱私政策、來源清冊、測試與發布門檻。
+- 7 支本機 Node 測試通過；正式環境及授權待驗收，不是 v3.0。
+
+## v2.29 — 2026-12-06
+
+- OCR: conservative gray-row exclusion, uncertain status notice, job-specific normalization, pixel limit and single-scan guard.
+- Retry resource-stage failures; retain lazy initialization and shared model session. Dispose tensors after successful inference.
+- Improve responsive scanner and numeric field display.
+- Existing calculation formulas and backend unchanged from v2.28.3.
+- Local browser fixture: online levels 97/106/116, gray row excluded, totals 241/244/244. CSP bypass in isolated harness; production not tested.
+
+## v2.28.3 · 2026-12-06
+- 管理員唯讀清理預覽、單類別確認及每次最多 500 筆清理。
+- 只允許 30 天以上舊 LOG、過期 Session 與 quota；停用 scheduled 自動刪除及舊版未充分驗證的訪客 LOG 刪除端點。
+- 保留帳號、玩家儲存資料、全部留言；不新增 schema，不改 Secrets。
+- 累積包含 v2.28 至 v2.28.2；正式驗收待完成。
+
+## v2.28.2 · 2026-12-06
+- 留言與註冊新增按需載入 Cloudflare Turnstile；後端 Siteverify 驗證 action、hostname、時間及 token 長度。
+- 缺少設定、驗證失敗或服務故障時拒絕留言及註冊；保留既有限流、Access、帳號與本機計算功能。
+- 不新增資料表、不儲存驗證 token、不新增個人 LOG；更新 CSP 及隱私說明。
+- 累積包含 v2.28、v2.28.1；正式金鑰、瀏覽器與 Cloudflare 整合尚待驗收。
+
+## v2.28.1 · 2026-12-06
+- 管理後台新增唯讀 Cloudflare Analytics：MapleEXP Worker 請求、錯誤、D1 讀寫列數及帳戶統計。
+- UTC 日額度參考、兩分鐘記憶體快取、分項錯誤處理；不把缺失資料當作零，不把請求當作訪客，不宣稱精確帳單餘額。
+- 管理員 Access 保護、API Token 僅伺服器 Secret；未設定時安全降級，無資料庫 Migration 或個人追蹤。
+- 可從 v2.27.3 或 v2.28 更新；真實 Cloudflare API、瀏覽器與 Web Analytics 訪客統計尚待驗收或後續整合。
+
+
 ## v2.28 · 2026-12-06
 - 管理後台新增唯讀營運總覽：現存帳號、雲端隊伍／試算、留言、待處理、有效 Session 及舊版 LOG。
 - 近 14 日新增帳號及留言（台灣時間；已刪除的資料不計入）。

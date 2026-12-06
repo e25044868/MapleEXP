@@ -1,8 +1,8 @@
-# MAPLE EXP 工程規範
-- 個人專案以 Codex 為預設協作工具；如本機存在 $CODEX_HOME/standards 或 %USERPROFILE%/.codex/standards，先依全域 AGENTS.md 按需讀取。
-- 單一 HTML、離線優先、無後端、禁止遊戲記憶體讀取及遊戲操作；OCR 僅處理使用者提供的圖片。
-- 保留既有 CSP；不得加入遠端追蹤、API 金鑰、個人截圖或自動傳輸。
-- 不隨意修改計算模型；實測與推論分開，新增公式須附樣本及來源。
-- 每次更新同步 CHANGELOG、REFERENCES、TODO、測試紀錄與頁內版本號。
-- 不可將素材公開授權尚未確認的版本推至公開 Repository 或 Pages；不得將第三方素材擅自標為自有授權。
-- 公開測試版可延後完整回歸，但須揭露未測項目，不得標記為通過。
+# MapleEXP 工程規範
+- 個人專案預設 Codex，按需閱讀全域 $CODEX_HOME/standards 或 %USERPROFILE%/.codex/standards。
+- 保留計算與 OCR 本機執行，禁止遊戲操作、自動玩家 LOG、原始截圖或角色 ID 上傳。雲端資料僅主動保存。
+- 不改公式除非有實測與回歸；實測、推導及未驗證來源分開。
+- 管理操作須 Access JWT 簽章、issuer、audience、email、有效期驗證及同源 POST；玩家 Session 與管理員權限分離。不得用瀏覽器開關作授權。
+- 禁止提交 secrets、私人截圖、原始客戶端資料、資料庫或復原碼。第三方授權未確認不得新增或擴大公開分發。
+- 變更前核對 Git HEAD、schema、CSP 及 wrangler 設定；保留 D1 綁定和既有 Secrets。不得擅自部署或刪除正式資料。
+- 回歸測試及正式環境驗收分開記錄，更新 CHANGELOG、TODO、TEST_REPORT。不得將模擬測試標為正式通過。
