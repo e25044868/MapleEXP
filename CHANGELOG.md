@@ -1,5 +1,14 @@
 # MapleEXP Changelog
 
+## v2.32 — Stability & Security Hardening
+
+- Atomic account recovery and session rotation; conditional session creation and deletion.
+- Protect exact admin API root and successful admin HTML response headers.
+- Ten local regression scripts, including deterministic race and rollback scenarios.
+- No schema migration; preserve live Cloudflare compatibility configuration.
+
+
+
 ## v2.31 — Admin Console Redesign (RC)
 - Separate overview, feedback, accounts, resources, governance and settings views.
 - Server-side feedback pagination, search, filters, sorting and bounded batch operations.
